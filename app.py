@@ -30,6 +30,87 @@ PAGE_NAMES = ["Project Overview", "Dataset Explorer", "Data Preprocessing",
               "Experiment History", "Research Report Generator"]
 
 
+def inject_styles():
+    """Apply the visual system for the research workbench."""
+    st.markdown(
+        """
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --ink: #172033;
+            --muted: #6d7890;
+            --line: #e5e9f1;
+            --panel: #ffffff;
+            --wash: #f5f7fb;
+            --violet: #6657e8;
+            --violet-dark: #4d3dcc;
+            --mint: #dff7ed;
+            --orange: #ffb86b;
+        }
+
+        html, body, [class*="css"] { font-family: 'Manrope', sans-serif; }
+        .stApp { background: #f6f7fb; color: var(--ink); }
+        [data-testid="stHeader"] { background: rgba(246,247,251,.84); }
+        [data-testid="stSidebar"] { background: #11182b; border-right: 0; }
+        [data-testid="stSidebar"] > div:first-child { padding: 2rem 1.15rem; }
+        [data-testid="stSidebar"] * { color: #d8deef; }
+        [data-testid="stSidebar"] .stCaption { color: #8792ad !important; }
+        [data-testid="stSidebar"] [data-baseweb="select"] > div { background: #202a43; border: 1px solid #33405f; }
+        [data-testid="stSidebar"] [data-baseweb="select"] span { color: #f3f5fb; }
+        [data-testid="stSidebar"] hr { border-color: #2a3551; margin: 1.25rem 0; }
+        [data-testid="stSidebar"] .stFileUploader { background: #1a233a; border: 1px dashed #465473; border-radius: 14px; padding: .35rem; }
+        [data-testid="stSidebar"] .stNumberInput input { color: #f3f5fb; }
+        .block-container { max-width: 1480px; padding: 2.6rem 4rem 4rem; }
+        h1, h2, h3 { letter-spacing: -.04em; color: var(--ink); }
+        h1 { font-weight: 800; font-size: 2.65rem; line-height: 1.08; }
+        h2 { font-weight: 750; }
+        h3 { font-weight: 700; }
+        p, label, .stMarkdown { color: #4d5870; }
+        [data-testid="stMetric"] { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.15rem; box-shadow: 0 8px 24px rgba(39,47,75,.04); }
+        [data-testid="stMetricLabel"] { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+        [data-testid="stMetricValue"] { color: var(--ink); font-weight: 800; }
+        [data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+        [data-testid="stExpander"] { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+        .stButton > button, .stDownloadButton > button { border-radius: 10px; border: 1px solid #d8ddeb; font-weight: 700; color: var(--ink); background: #fff; transition: all .18s ease; }
+        .stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--violet); color: var(--violet-dark); transform: translateY(-1px); }
+        .stButton > button[kind="primary"] { background: var(--violet); color: #fff; border: 0; box-shadow: 0 8px 18px rgba(102,87,232,.22); }
+        [data-baseweb="input"], [data-baseweb="select"] > div { border-radius: 10px; border-color: #d8ddeb; }
+        .workbench-brand { margin: 0 0 2.5rem .25rem; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg,#8e83ff,#5444d8); display: grid; place-items: center; color: white; font-weight: 800; font-size: 1.1rem; box-shadow: 0 8px 20px rgba(102,87,232,.28); }
+        .brand-name { color: #fff; font-weight: 800; font-size: 1rem; margin-top: .7rem; letter-spacing: -.02em; }
+        .brand-sub { color: #8792ad; font-size: .7rem; margin-top: .2rem; text-transform: uppercase; letter-spacing: .13em; }
+        .side-label { color: #74809c; font-size: .65rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin: 1.1rem 0 .45rem; }
+        .hero { padding: .1rem 0 1.45rem; }
+        .eyebrow { color: var(--violet); font-family: 'DM Mono', monospace; font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .8rem; }
+        .hero-title { color: var(--ink); font-size: 2.7rem; font-weight: 800; letter-spacing: -.055em; line-height: 1.05; margin: 0; }
+        .hero-copy { color: var(--muted); font-size: 1rem; max-width: 700px; margin-top: .75rem; line-height: 1.7; }
+        .pill-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+        .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .36rem .65rem; border-radius: 999px; background: #ebe9ff; color: #5444c9; font-size: .72rem; font-weight: 700; }
+        .pill.green { background: var(--mint); color: #147b57; }
+        .pill.dark { background: #e9edf5; color: #5b667d; }
+        .page-rail { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.72rem 0; margin: .4rem 0 1.65rem; }
+        .page-name { font-weight: 800; color: var(--ink); }
+        .page-meta { font-family: 'DM Mono', monospace; color: var(--muted); font-size: .7rem; }
+        .section-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem 1.45rem; box-shadow: 0 10px 30px rgba(39,47,75,.045); height: 100%; }
+        .section-card h3 { margin: 0 0 .4rem; font-size: 1rem; }
+        .section-card p { margin: 0; font-size: .86rem; line-height: 1.6; }
+        .step-number { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:9px; background:#ebe9ff; color:var(--violet-dark); font-family:'DM Mono',monospace; font-size:.75rem; font-weight:600; margin-bottom:.8rem; }
+        .sidebar-foot { color:#73809f; font-family:'DM Mono',monospace; font-size:.65rem; line-height:1.6; padding-top:1rem; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def page_header(page, row_count, feature_count):
+    st.markdown(
+        f"""<div class="page-rail"><span class="page-name">{page}</span>
+        <span class="page-meta">LIVE WORKSPACE&nbsp;&nbsp; / &nbsp;&nbsp;{row_count:,} ROWS&nbsp;&nbsp; / &nbsp;&nbsp;{feature_count} FEATURES</span></div>""",
+        unsafe_allow_html=True,
+    )
+
+
 def get_data(uploaded, dataset, size, seed, target_column=None, feature_columns=None):
     if uploaded is not None:
         frame = pd.read_csv(uploaded)
@@ -45,11 +126,18 @@ def get_data(uploaded, dataset, size, seed, target_column=None, feature_columns=
 
 
 def main():
-    st.set_page_config(page_title="Dynamic Ensemble Clustering Research", layout="wide")
-    st.title("Self-Adaptive Dynamic Ensemble Clustering")
-    st.caption("Research workbench • measured outputs only • synthetic labels are evaluation-only")
+    st.set_page_config(page_title="ClusterLab - Research Workbench", page_icon="◈", layout="wide",
+                       initial_sidebar_state="expanded")
+    inject_styles()
     with st.sidebar:
+        st.markdown(
+            """<div class="workbench-brand"><div class="brand-mark">◈</div>
+            <div class="brand-name">ClusterLab</div><div class="brand-sub">Research workbench</div></div>
+            <div class="side-label">Workspace</div>""",
+            unsafe_allow_html=True,
+        )
         page = st.selectbox("Research page", PAGE_NAMES)
+        st.markdown('<div class="side-label">Data source</div>', unsafe_allow_html=True)
         uploaded = st.file_uploader("Optional numeric CSV", type=["csv"])
         target_column = "None"
         feature_columns = None
@@ -65,18 +153,40 @@ def main():
         dataset = st.selectbox("Synthetic dataset", DATASETS)
         size = st.selectbox("Sample size", [500, 1000, 5000, 10000], index=0)
         seed = st.number_input("Random seed", min_value=0, value=42, step=1)
+        st.markdown('<div class="sidebar-foot">Measured outputs only<br>Ground-truth labels stay evaluation-only</div>', unsafe_allow_html=True)
     try:
         raw, X, truth, metadata = get_data(uploaded, dataset, size, int(seed), target_column,
                                            feature_columns)
     except Exception as exc:
         st.error(f"Could not load data: {exc}"); return
     st.sidebar.caption(f"Loaded {len(X):,} rows × {X.shape[1]} numeric features")
+    page_header(page, len(X), X.shape[1])
     if page == "Project Overview":
-        st.markdown("### Research focus")
-        st.write("Compare individual algorithms with unweighted, self-adaptive, GA-optimized, and PSO-optimized co-association consensus.")
+        st.markdown(
+            """<div class="hero"><div class="eyebrow">/ adaptive clustering studio</div>
+            <div class="hero-title">Find structure.<br>Measure confidence.</div>
+            <div class="hero-copy">A practical research environment for comparing clustering algorithms, tuning consensus ensembles, and making adaptation decisions from measured evidence.</div>
+            <div class="pill-row"><span class="pill">evaluation-ready</span><span class="pill green">labels isolated</span><span class="pill dark">reproducible runs</span></div></div>""",
+            unsafe_allow_html=True,
+        )
+        metric_1, metric_2, metric_3, metric_4 = st.columns(4)
+        metric_1.metric("Active samples", f"{len(X):,}")
+        metric_2.metric("Numeric features", X.shape[1])
+        metric_3.metric("Algorithms", len(ALGORITHMS))
+        metric_4.metric("Random seed", int(seed))
+        st.markdown("### How the workbench flows")
+        flow = st.columns(3)
+        cards = [
+            ("01", "Explore the data", "Profile distributions, clean inputs, and project high-dimensional data into a readable view."),
+            ("02", "Compare candidates", "Run individual algorithms with transparent parameters, diagnostics, and quality metrics."),
+            ("03", "Build consensus", "Combine diverse clusterings, adapt weights, and validate stability without label leakage."),
+        ]
+        for column, (number, title, copy) in zip(flow, cards):
+            with column:
+                st.markdown(f'<div class="section-card"><div class="step-number">{number}</div><h3>{title}</h3><p>{copy}</p></div>', unsafe_allow_html=True)
+        st.markdown("### Available methods")
+        st.markdown(f'<div class="section-card"><p>{" &nbsp;·&nbsp; ".join(ALGORITHMS)}</p></div>', unsafe_allow_html=True)
         st.info("Quadratic methods use documented sample limits. Optimization fitness never uses ground-truth labels.")
-        st.write("**Available algorithms:** " + ", ".join(ALGORITHMS))
-        st.write("**Previous baseline:** existing `python main.py` comparison remains available.")
     elif page == "Dataset Explorer":
         profile = profile_dataset(X, int(seed))
         st.json(profile.to_dict())
@@ -90,8 +200,34 @@ def main():
     elif page == "Individual Clustering Laboratory":
         method = st.selectbox("Algorithm", ALGORITHMS)
         k = st.slider("Requested clusters (where applicable)", 2, 10, 3)
+        params = default_parameters(method, len(X), X.shape[1], k)
+        with st.expander("Algorithm hyperparameters"):
+            if method == "kmeans":
+                params["init"] = st.selectbox("Initialization", ["k-means++", "random"])
+                params["max_iter"] = st.number_input("Maximum iterations", 1, 1000, int(params["max_iter"]))
+            elif method == "dbscan":
+                params["eps"] = st.slider("Epsilon", 0.05, 3.0, float(params["eps"]))
+                params["min_samples"] = st.number_input("Minimum samples", 1, 100, int(params["min_samples"]))
+                params["metric"] = st.selectbox("Distance metric", ["euclidean", "manhattan", "cosine"])
+            elif method == "optics":
+                params["min_samples"] = st.number_input("Minimum samples", 1, 100, int(params["min_samples"]))
+                params["max_eps"] = st.slider("Maximum epsilon", 0.1, 5.0, float(params["max_eps"]))
+                params["cluster_method"] = st.selectbox("Cluster extraction", ["xi", "dbscan"])
+            elif method == "agglomerative":
+                params["linkage"] = st.selectbox("Linkage", ["ward", "complete", "average", "single"])
+                params["metric"] = st.selectbox("Distance metric", ["euclidean", "manhattan", "cosine"])
+                params["n_clusters"] = k
+            elif method == "gaussian_mixture":
+                params["n_components"] = k
+                params["covariance_type"] = st.selectbox("Covariance type", ["full", "tied", "diag", "spherical"])
+                params["max_iter"] = st.number_input("Maximum iterations", 1, 1000, int(params["max_iter"]))
+            elif method == "spectral":
+                params["n_clusters"] = k
+                params["affinity"] = st.selectbox("Affinity", ["nearest_neighbors", "rbf"])
+                params["n_neighbors"] = st.number_input("Number of neighbors", 1, min(50, len(X) - 1),
+                                                         int(params["n_neighbors"]))
+                params["eigen_solver"] = st.selectbox("Eigen solver", ["arpack", "lobpcg", "amg"])
         if st.button("Run selected algorithm"):
-            params = default_parameters(method, len(X), X.shape[1], k)
             result = run_algorithm(method, X, params, int(seed))
             st.session_state["last_labels"] = result.labels
             st.session_state["last_method"] = method
@@ -99,10 +235,12 @@ def main():
                      "cluster_count": result.cluster_count, "noise_ratio": result.noise_ratio, "error": result.error,
                      "rss_change_mb": result.rss_change_mb,
                      "metrics": clustering_metrics(X, result.labels, truth, int(seed))})
+            st.json(result.diagnostics)
         if "last_labels" in st.session_state:
             st.image(str(plot_clusters(raw, st.session_state["last_labels"], st.session_state["last_method"], RESULTS / "dashboard_last.png")))
     elif page == "Ensemble Clustering":
-        members = st.multiselect("Base algorithms", ALGORITHMS, default=["kmeans", "dbscan", "birch"])
+        members = st.multiselect("Base algorithms", ALGORITHMS,
+                                 default=["kmeans", "dbscan", "agglomerative"])
         k = st.slider("Consensus clusters", 2, 10, 3, key="ensemble_k")
         if st.button("Build weighted consensus"):
             if len(members) < 2: st.warning("Select at least two algorithms.")
