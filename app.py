@@ -100,19 +100,19 @@ def inject_styles():
 
         #cinematic-bg {
             position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            z-index: 0; opacity: .38; filter: saturate(.72) contrast(1.12) brightness(.58);
+            z-index: -3; opacity: .38; filter: saturate(.72) contrast(1.12) brightness(.58);
             pointer-events: none;
         }
         #cinematic-shade {
-            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            position: fixed; inset: 0; z-index: -2; pointer-events: none;
             background:
                 radial-gradient(circle at 78% 18%, rgba(126,92,255,.22), transparent 32%),
                 linear-gradient(115deg, rgba(4,8,22,.91) 0%, rgba(8,12,31,.69) 48%, rgba(5,8,24,.82) 100%);
         }
         [data-testid="stAppViewContainer"] {
-            background: rgba(3,7,20,.68);
+            background: rgba(3,7,20,.45);
             position: relative;
-            z-index: 2;
+            z-index: auto;
         }
         [data-testid="stHeader"] { background: rgba(5,8,24,.28); backdrop-filter: blur(14px); z-index: 8; }
         [data-testid="stSidebar"] {
