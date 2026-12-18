@@ -10,7 +10,18 @@ Can a dataset-aware system select, weight, and combine multiple clustering solut
 
 - **Data:** blobs, moons, circles, anisotropic blobs, noisy blobs/outliers, and numeric CSV upload in the dashboard. Synthetic sizes are configurable (500, 1,000, 5,000, 10,000 and any practical positive size).
 - **Profiling/preprocessing:** numeric feature selection, infinity-to-missing conversion, median imputation, duplicate detection/removal, constant-feature removal, scaling, descriptive statistics, Isolation Forest outlier-rate estimate, nearest-neighbor density proxy, dimensionality ratio, and an internal silhouette sweep for a rough cluster-count estimate. Outliers are measured, not silently deleted.
-- **Base methods:** K-Means, Mini-Batch K-Means, DBSCAN, OPTICS, agglomerative clustering, Gaussian mixture models, spectral clustering, and BIRCH. Each returns labels, parameters, runtime, clusters, noise fraction, RSS change estimate, and errors.
+- **Base methods:** the six mandatory methods are K-Means, DBSCAN, OPTICS, agglomerative clustering, Gaussian mixture models, and spectral clustering. Mini-Batch K-Means and BIRCH are not implemented as project algorithms. Each returns labels, parameters, runtime, clusters, noise fraction, RSS change estimate, diagnostics, and errors.
+
+## Algorithm verification
+
+| Algorithm | Implementation | Independent execution | Automated tests | Ensemble | Dashboard |
+|---|---|---|---|---|---|
+| K-Means | Shared sklearn adapter | Yes | Yes | Yes | Yes |
+| DBSCAN | Shared sklearn adapter | Yes | Yes | Yes | Yes |
+| OPTICS | Shared sklearn adapter with extraction/reachability | Yes | Yes | Yes | Yes |
+| Hierarchical (Agglomerative) | Shared sklearn/scipy adapter | Yes | Yes | Yes | Yes |
+| Gaussian Mixture Model | Shared sklearn adapter with AIC/BIC | Yes | Yes | Yes | Yes |
+| Spectral Clustering | Shared sklearn adapter | Yes | Yes | Yes | Yes |
 - **Ensemble:** base label collection, normalized configurable weights, weighted co-association, and spectral consensus labels. Experiments compare unweighted, transparent rule-adaptive, measured dynamically weighted, GA-optimized, and PSO-optimized ensembles. Label alignment is unnecessary for pairwise co-association because equality is invariant to numeric label permutations. Noise labels are not treated as a cluster.
 - **Adaptive engine:** an inspectable baseline policy uses sample size, dimensionality, density, and separation signals. A measured policy uses silhouette, Davies-Bouldin, repeated-fit ARI stability, noise, and runtime to select/weight methods. Decisions and reasons are recorded.
 - **Metaheuristics:** GA has population initialization, tournament selection, uniform crossover, mutation, elitism, generations, best-so-far retention, and convergence history. PSO uses bounded positions/velocities, personal best, global best, and a mixed discrete/continuous decoder. Both encode membership, relative weights, requested cluster count, consensus threshold, and a DBSCAN neighborhood parameter.

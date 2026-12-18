@@ -13,7 +13,8 @@ from .base_algorithms import ALGORITHMS, ClusterResult, default_parameters, run_
 
 @dataclass
 class EnsembleConfig:
-    algorithms: tuple[str, ...] = ("kmeans", "dbscan", "agglomerative", "gaussian_mixture", "birch")
+    algorithms: tuple[str, ...] = ("kmeans", "dbscan", "optics", "agglomerative",
+                                   "gaussian_mixture", "spectral")
     weights: dict[str, float] | None = None
     n_clusters: int = 3
     consensus_method: str = "spectral"

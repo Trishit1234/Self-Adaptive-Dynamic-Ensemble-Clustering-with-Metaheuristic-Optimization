@@ -12,7 +12,7 @@ Numeric columns are converted from infinite values to missing values. Duplicate 
 
 ## Base clustering layer
 
-The modular interface supports K-Means, Mini-Batch K-Means, DBSCAN, OPTICS, Ward agglomerative clustering, Gaussian mixtures, spectral clustering, and BIRCH. Each run returns labels, effective parameters, elapsed wall time, number of non-noise clusters, noise fraction, RSS change estimate, and an error string if fitting fails. Invalid output is represented as all-noise labels and is excluded from ensemble membership.
+The mandatory modular interface supports exactly K-Means, DBSCAN, OPTICS, agglomerative clustering, Gaussian mixtures, and spectral clustering. Mini-Batch K-Means and BIRCH are excluded. Each run returns labels, effective parameters, elapsed wall time, number of non-noise clusters, noise fraction, RSS change estimate, and an error string if fitting fails. Invalid output is represented as all-noise labels and is excluded from ensemble membership.
 
 Agglomerative clustering and OPTICS above 2,500 observations use a seeded 2,500-observation subset, then nearest-centroid expansion (OPTICS only fits centroids to non-noise subset points). Spectral clustering is capped at 3,000. These are explicit resource accommodations and are recorded in the effective settings when applicable.
 

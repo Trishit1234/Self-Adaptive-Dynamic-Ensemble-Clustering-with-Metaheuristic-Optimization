@@ -107,7 +107,7 @@ def profile_dataset(X: np.ndarray, random_state: int = 42) -> DatasetProfile:
                 best_k, best_score = candidate, score
         except ValueError:
             continue
-    recommendations = ["minibatch_kmeans", "birch"] if n >= 5000 else ["kmeans", "agglomerative"]
+    recommendations = ["kmeans", "agglomerative"] if n < 5000 else ["kmeans", "gaussian_mixture"]
     if dim_ratio < .75:
         recommendations.append("gaussian_mixture")
     if local_scale / max(spread, 1e-12) < .35:

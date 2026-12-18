@@ -23,8 +23,8 @@ def baseline_adapt(profile: DatasetProfile, n_clusters=None):
     selected = []
     reasons = []
     if profile.n_samples >= 5000:
-        selected += ["minibatch_kmeans", "birch"]
-        reasons.append("large sample count favors incremental/streaming-capable methods")
+        selected += ["kmeans", "gaussian_mixture"]
+        reasons.append("large sample count favors the available scalable probabilistic/centroid methods")
     else:
         selected += ["kmeans", "agglomerative", "gaussian_mixture"]
         reasons.append("moderate sample count permits exact conventional methods")

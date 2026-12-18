@@ -53,7 +53,8 @@ def test_coassociation_and_consensus_labels():
     assert np.allclose(matrix[0, 1], 1) and np.allclose(matrix[0, 2], 0)
     X = np.array([[0.0], [0.1], [4.0], [4.1]])
     out = ensemble_cluster(StandardScaler().fit_transform(X),
-                           EnsembleConfig(("kmeans", "birch"), {"kmeans": .5, "birch": .5}, 2))
+                           EnsembleConfig(("kmeans", "agglomerative"),
+                                          {"kmeans": .5, "agglomerative": .5}, 2))
     assert len(np.unique(out.labels)) == 2
     assert np.isclose(sum(out.weights.values()), 1)
 
@@ -75,7 +76,8 @@ def test_adaptation_and_fitness_are_bounded():
                                            "stability": .8, "noise_ratio": 0,
                                            "execution_time": .1}})
     assert np.isclose(sum(weights.values()), 1)
-    config = EnsembleConfig(("kmeans", "birch"), {"kmeans": .5, "birch": .5}, 3)
+    config = EnsembleConfig(("kmeans", "agglomerative"),
+                            {"kmeans": .5, "agglomerative": .5}, 3)
     score, details, _ = evaluate_ensemble_fitness(X, config, weights=FitnessWeights())
     assert 0 <= score <= 1 and details["cluster_count"] >= 1
 
